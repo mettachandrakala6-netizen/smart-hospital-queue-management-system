@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Hospital Queue</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f9ff;
+            color: #1e293b;
+        }
+
+        header {
+            background: #075985;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #075985, #0284c7);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin: 0 0 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #00000012;
+            text-align: center;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        #form {
+            display: none;
+            margin-top: 25px;
+        }
+
+        input, select {
+            width: 90%;
+            max-width: 500px;
+            padding: 13px;
+            margin: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .links a {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 14px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #075985;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h2 {
+                font-size: 27px;
+            }
+
+            header {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Smart Hospital</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/status">Queue Status</a>
+        <a href="/admin">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Smart Hospital</h2>
+    <p>Book your appointment easily and avoid waiting in long queues.</p>
+    <p>Your health, our priority!</p>
+</section>
+
+<div class="main">
+
+    <div class="container">
+
+        <h2>Book Your Appointment</h2>
+
+        <p>Choose your department and book your hospital appointment.</p>
+
+        <button type="button" onclick="showForm()">
+            Book Appointment
+        </button>
+
+        <div id="form">
+
+            <h2>Patient Registration Form</h2>
+
+            <form action="/book" method="POST">
+
+                <input type="text" name="name"
+                    placeholder="Patient Name" required><br>
+
+                <input type="number" name="age"
+                    placeholder="Age" min="1" max="120" required><br>
+
+                <input type="tel" name="phone"
+                    placeholder="10 Digit Phone Number"
+                    pattern="[0-9]{10}" required><br>
+
+                <select name="department" required>
+                    <option value="">Select Department</option>
+                    <option>General</option>
+                    <option>Cardiology</option>
+                    <option>Orthopedic</option>
+                    <option>Dental</option>
+                </select><br>
+
+                <input type="date" name="date" required><br>
+
+                <button type="submit">
+                    Submit Appointment
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="links">
+            <a href="/status">View Live Queue Status</a>
+            <a href="/admin">Admin Dashboard</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Smart Hospital Queue Management System</p>
+    <p>Making Hospital Visits Easier</p>
+</footer>
+
+<script>
+function showForm() {
+    document.getElementById("form").style.display = "block";
+}
+</script>
+
+</body>
+</html>
